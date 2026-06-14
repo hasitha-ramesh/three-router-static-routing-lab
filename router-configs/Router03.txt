@@ -1,0 +1,40 @@
+! ==================================================
+! Device: Router_03
+! Project: Three Router Static Routing Lab
+! Author: Hasitha Ramesh
+! ==================================================
+
+hostname Router_03
+
+!
+! WAN Link to Router_02
+!
+interface GigabitEthernet0/0
+ip address 20.20.10.14 255.255.255.252
+no shutdown
+
+!
+! LAN Network 192.168.100.0/24
+!
+interface GigabitEthernet0/1
+ip address 192.168.100.1 255.255.255.0
+no shutdown
+
+!
+! LAN Network 192.168.2.16/29
+!
+interface GigabitEthernet0/2
+ip address 192.168.2.17 255.255.255.248
+no shutdown
+
+!
+! Static Routes toward Router_02
+!
+ip route 172.16.2.16 255.255.255.248 20.20.10.13
+ip route 10.10.10.8 255.255.255.252 20.20.10.13
+ip route 172.16.3.16 255.255.255.240 20.20.10.13
+ip route 192.168.3.0 255.255.255.192 20.20.10.13
+
+!
+! End of Configuration
+!
